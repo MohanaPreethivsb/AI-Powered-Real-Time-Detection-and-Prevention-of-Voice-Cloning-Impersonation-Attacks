@@ -1,29 +1,28 @@
 # AI-Powered-Real-Time-Detection-and-Prevention-of-Voice-Cloning-Impersonation-Attacks
-# AI-Powered Real-Time Detection and Prevention of Voice Cloning Impersonation Attacks
 
-A prototype system that analyses voice recordings to identify potential AI-generated or cloned voices, calculates impersonation risk, and alerts users about suspicious audio.
+An intelligent voice security system designed to identify potential voice cloning and impersonation attacks using audio analysis and AI-based detection techniques.
 
-## Problem
+## Problem Statement
 
-AI-based voice cloning technology can imitate a person's voice with high accuracy. Attackers may misuse cloned voices for impersonation, fraudulent communication, and social engineering attacks. Traditional voice verification methods may not reliably identify synthetic voices.
+The advancement of AI-powered voice cloning technology has increased the risk of voice impersonation, fraudulent communication, and identity misuse. Identifying cloned voices through ordinary listening or traditional verification methods can be challenging.
 
 ## Proposed Solution
 
-The proposed system captures or accepts audio recordings and processes them using audio signal processing techniques. It extracts important voice characteristics and uses an AI-based detection model to classify audio as genuine or potentially AI-generated.
+This project aims to develop an AI-powered system that analyses voice recordings, identifies suspicious voice patterns, and detects potential AI-generated or cloned audio. It uses audio processing, voice feature extraction, and machine learning techniques to evaluate audio authenticity.
 
-A risk scoring mechanism evaluates the detection result and generates alerts for suspicious audio. Previous analysis results are stored and displayed through a dashboard to help users review potential voice impersonation attempts.
+The system also generates risk-based alerts and maintains detection history through a user-friendly dashboard, supporting users in identifying potential voice impersonation threats.
 
 ## Modules
 
-| Module | Folder | Description |
-|---|---|---|
-| Audio Capture | `backend/` | Record voice through a microphone and accept audio files for analysis. |
-| Audio Preprocessing | `backend/` | Normalize audio, remove unwanted noise, and prepare audio for feature extraction. |
-| Voice Feature Extraction | `ai_model/` | Extract MFCC, pitch, frequency, and other relevant audio features. |
-| AI-Based Voice Detection | `ai_model/` | Analyse extracted features and classify genuine and AI-generated voices. |
-| Risk Scoring | `backend/` | Calculate a risk score based on the voice detection result. |
-| Alert and Prevention | `backend/` | Generate warnings when suspicious or potentially cloned audio is detected. |
-| History and Dashboard | `frontend/` | Display analysis results, alerts, and previous detection history. |
+| Module | Description |
+|---|---|
+| Audio Capture | Captures voice recordings and accepts audio input. |
+| Audio Preprocessing | Processes and prepares audio for further analysis. |
+| Voice Feature Extraction | Extracts relevant characteristics from voice signals. |
+| AI-Based Voice Detection | Identifies potential AI-generated or cloned voices. |
+| Risk Scoring | Evaluates suspicious audio and calculates a risk score. |
+| Alert and Prevention | Generates alerts for potentially suspicious voice recordings. |
+| History and Dashboard | Displays detection results, alerts, and previous analysis history. |
 
 ## Tech Stack
 
@@ -31,7 +30,7 @@ Python, React.js, FastAPI, PyTorch, Librosa, SoundDevice, SoundFile, PostgreSQL
 
 ## Project Status
 
-- [x] Audio Capture Module — Implemented and basic testing completed.
+- [x] Audio Capture Module
 - [ ] Audio Preprocessing Module
 - [ ] Voice Feature Extraction Module
 - [ ] AI-Based Voice Detection Module
@@ -39,9 +38,29 @@ Python, React.js, FastAPI, PyTorch, Librosa, SoundDevice, SoundFile, PostgreSQL
 - [ ] Alert and Prevention Module
 - [ ] History and Dashboard Module
 
-**Current Progress:** The Audio Capture Module is implemented. Microphone recording and WAV file validation have been tested successfully. All 3 automated unit tests passed. Remaining modules are under development.
+**Current Progress:** Initial project setup and Audio Capture Module implementation have been completed. Basic testing has been successful. Other modules are under development.
+
+## Project Structure
+
+```text
+project/
+├── ai_model/
+├── backend/
+├── dataset/
+├── docs/
+├── frontend/
+├── tests/
+├── .gitignore
+└── README.md
+```
 
 ## Setup
+
+Clone the repository:
+
+```bash
+git clone https://github.com/MohanaPreethivsb/AI-Powered-Real-Time-Detection-and-Prevention-of-Voice-Cloning-Impersonation-Attacks.git
+```
 
 Create and activate a virtual environment:
 
@@ -49,32 +68,27 @@ Create and activate a virtual environment:
 python -m venv .venv
 ```
 
-Install the required dependencies:
+Install dependencies:
 
 ```bash
 pip install -r backend/requirements.txt
 ```
 
-## Run Audio Capture Module
+## Testing
 
-Record audio using the system microphone:
-
-```bash
-python -m backend.audio_capture record --duration 5 --output dataset/sample.wav
-```
-
-Validate an existing WAV audio file:
+Run the available unit tests:
 
 ```bash
-python -m backend.audio_capture validate dataset/sample.wav
+python -m unittest discover -s tests
 ```
 
-## Run Tests
+## Future Scope
 
-```bash
-python -m unittest discover -s tests -p "test_audio_capture.py"
-```
+- Improve voice cloning detection accuracy.
+- Support different audio formats and recording sources.
+- Enhance risk assessment and alert generation.
+- Develop an interactive dashboard for monitoring detection results.
 
-## Dataset
+## Note
 
-Audio recordings and datasets will be used for testing and training the voice detection model. Personal microphone recordings are excluded from the public repository.
+This project is developed as an academic prototype for studying and detecting potential AI-generated voice impersonation attacks. Detection results are intended to support human review and should not be treated as definitive proof of identity.
