@@ -31,7 +31,7 @@ Python, React.js, FastAPI, PyTorch, Librosa, SoundDevice, SoundFile, PostgreSQL
 ## Project Status
 
 - [x] Audio Capture Module
-- [ ] Audio Preprocessing Module
+- [x] Audio Preprocessing Module
 - [ ] Voice Feature Extraction Module
 - [ ] AI-Based Voice Detection Module
 - [ ] Risk Scoring Module
