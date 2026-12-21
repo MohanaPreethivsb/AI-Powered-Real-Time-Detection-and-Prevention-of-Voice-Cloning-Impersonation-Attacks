@@ -1,7 +1,10 @@
-# Audio Capture Module
+# Audio Modules
 
-This module records mono microphone audio to WAV and validates an existing WAV
-file for use by a future preprocessing module. It does not detect voice cloning.
+The backend contains an Audio Capture Module and an Audio Preprocessing Module.
+Capture records/validates WAV input. Preprocessing converts WAV input to mono,
+resamples to 16 kHz, applies gentle spectral noise reduction, trims silence,
+normalizes volume and saves a WAV file. Neither module performs voice feature
+extraction or voice-cloning detection.
 
 ## Install
 
@@ -37,12 +40,23 @@ Validation reports its location, sample rate, duration, channel count, and
 frame count. It confirms that Librosa can decode the file and that it contains
 valid, non-empty samples; it does not resample or modify the upload.
 
+## Preprocess a WAV file
+
+```powershell
+python -m backend.audio_preprocessing dataset/uploaded.wav --output dataset/processed.wav
+```
+
+The output is mono PCM WAV at 16,000 Hz. Use `--sample-rate` to choose another
+output rate or `--top-db` to adjust the silence trimming threshold (default 30).
+Input and output must use the `.wav` extension.
+
 ## Basic tests
 
 From the project root:
 
 ```powershell
 python -m unittest discover -s tests -p "test_audio_capture.py"
+python -m unittest discover -s tests -p "test_audio_preprocessing.py"
 ```
 
 Tests use generated WAV samples and do not require microphone access.

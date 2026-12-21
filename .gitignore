@@ -224,3 +224,6 @@ __marimo__/
 
 # Personal microphone recordings
 dataset/sample.wav
+
+# Generated audio files
+dataset/*.wav
