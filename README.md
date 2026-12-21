@@ -14,12 +14,12 @@ The system also generates risk-based alerts and maintains detection history thro
 
 ## Modules
 
-| Module | Description |
+| **Module** | **Description** |
 |---|---|
 | Audio Capture | Captures voice recordings and accepts audio input. |
-| Audio Preprocessing | Processes and prepares audio for further analysis. |
-| Voice Feature Extraction | Extracts relevant characteristics from voice signals. |
-| AI-Based Voice Detection | Identifies potential AI-generated or cloned voices. |
+| Audio Preprocessing | Processes audio by converting stereo to mono, resampling, noise reduction, volume normalization, and silence removal. |
+| Voice Feature Extraction | Extracts relevant acoustic characteristics from voice signals. |
+| AI-Based Voice Detection | Identifies potential AI-generated or cloned voices using machine learning techniques. |
 | Risk Scoring | Evaluates suspicious audio and calculates a risk score. |
 | Alert and Prevention | Generates alerts for potentially suspicious voice recordings. |
 | History and Dashboard | Displays detection results, alerts, and previous analysis history. |
@@ -38,7 +38,7 @@ Python, React.js, FastAPI, PyTorch, Librosa, SoundDevice, SoundFile, PostgreSQL
 - [ ] Alert and Prevention Module
 - [ ] History and Dashboard Module
 
-**Current Progress:** Initial project setup and Audio Capture Module implementation have been completed. Basic testing has been successful. Other modules are under development.
+**Current Progress:** Initial project setup, Audio Capture Module, and Audio Preprocessing Module have been successfully implemented and tested. All six unit tests across the project are passing. Other modules are under development.
 
 ## Project Structure
 
@@ -46,10 +46,16 @@ Python, React.js, FastAPI, PyTorch, Librosa, SoundDevice, SoundFile, PostgreSQL
 project/
 ├── ai_model/
 ├── backend/
+│   ├── audio_capture.py
+│   ├── audio_preprocessing.py
+│   ├── requirements.txt
+│   └── README.md
 ├── dataset/
 ├── docs/
 ├── frontend/
 ├── tests/
+│   ├── test_audio_capture.py
+│   └── test_audio_preprocessing.py
 ├── .gitignore
 └── README.md
 ```
@@ -62,16 +68,48 @@ Clone the repository:
 git clone https://github.com/MohanaPreethivsb/AI-Powered-Real-Time-Detection-and-Prevention-of-Voice-Cloning-Impersonation-Attacks.git
 ```
 
-Create and activate a virtual environment:
+Navigate to the project directory:
+
+```bash
+cd AI-Powered-Real-Time-Detection-and-Prevention-of-Voice-Cloning-Impersonation-Attacks
+```
+
+Create a virtual environment:
 
 ```bash
 python -m venv .venv
 ```
 
+Activate the virtual environment:
+
+```bash
+.\.venv\Scripts\Activate.ps1
+```
+
 Install dependencies:
 
 ```bash
-pip install -r backend/requirements.txt
+python -m pip install -r backend/requirements.txt
+```
+
+## Running the Modules
+
+Run the Audio Capture Module:
+
+```bash
+python -m backend.audio_capture record --duration 5 --output dataset/sample.wav
+```
+
+Validate an audio file:
+
+```bash
+python -m backend.audio_capture validate dataset/sample.wav
+```
+
+Run the Audio Preprocessing Module:
+
+```bash
+python -m backend.audio_preprocessing dataset/sample.wav --output dataset/processed.wav
 ```
 
 ## Testing
@@ -82,13 +120,18 @@ Run the available unit tests:
 python -m unittest discover -s tests
 ```
 
+**Test Result:** All 6 tests passed successfully.
+
 ## Future Scope
 
-- Improve voice cloning detection accuracy.
+- Improve voice cloning detection accuracy using advanced deep learning models.
 - Support different audio formats and recording sources.
-- Enhance risk assessment and alert generation.
+- Enhance real-time audio analysis.
+- Improve risk assessment and alert generation.
 - Develop an interactive dashboard for monitoring detection results.
+- Enhance detection capabilities against evolving voice cloning techniques.
 
 ## Note
 
 This project is developed as an academic prototype for studying and detecting potential AI-generated voice impersonation attacks. Detection results are intended to support human review and should not be treated as definitive proof of identity.
+
